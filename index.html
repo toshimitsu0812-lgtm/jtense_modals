@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>時制・助動詞（Tense & Modals）イメージ図鑑</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fefce8',
+              100: '#fef9c3',
+              200: '#fef08a',
+              300: '#fde047',
+              400: '#facc15',
+              500: '#eab308',
+              600: '#ca8a04',
+            },
+            ink: {
+              DEFAULT: '#111111',
+              pure: '#000000',
+              muted: '#404040',
+            },
+          },
+          boxShadow: {
+            'hard-sm': '2px 2px 0px #111111',
+            'hard': '4px 4px 0px #111111',
+            'hard-lg': '6px 6px 0px #111111',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-feature-settings: "palt";
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-ink antialiased selection:bg-brand-400 selection:text-ink-pure">
+  <!-- トースト通知 -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ヘッダー -->
+  <header class="sticky top-0 z-30 border-b-2 border-ink bg-white/95 backdrop-blur-xs">
+    <div class="mx-auto max-w-6xl px-4 py-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-brand-400 text-ink shadow-hard-sm">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3.5 2" />
+              </svg>
+            </span>
+            <h1 class="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
+              時制・助動詞（Tense &amp; Modals）イメージ図鑑
+            </h1>
+            <span class="rounded-full border border-ink bg-brand-200 px-2.5 py-0.5 text-xs font-bold text-ink">
+              時間軸＆確信度メーター
+            </span>
+          </div>
+          <p class="mt-1 text-sm text-ink-muted">
+            過去形・現在完了・進行形の時間軸と、must / should / might / could の確信度・心理的距離を図解で整理します。
+          </p>
+        </div>
+
+        <!-- 学習進捗＆クイズ切替 -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="rounded-xl border-2 border-ink bg-brand-50 px-3.5 py-2 text-xs font-bold text-ink shadow-hard-sm">
+            習得済み: <span id="mastered-count" class="text-sm font-extrabold">0</span> / <span id="total-item-count">0</span>
+          </div>
+          <button
+            type="button"
+            id="mode-study-btn"
+            class="rounded-xl border-2 border-ink bg-brand-400 px-4 py-2 text-xs font-bold text-ink shadow-hard-sm transition hover:bg-brand-500 sm:text-sm"
+          >
+            図鑑・一覧モード
+          </button>
+          <button
+            type="button"
+            id="mode-quiz-btn"
+            class="rounded-xl border-2 border-ink bg-white px-4 py-2 text-xs font-bold text-ink shadow-hard-sm transition hover:bg-brand-50 sm:text-sm"
+          >
+            時制・助動詞クイズ
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main class="mx-auto max-w-6xl px-4 py-7 sm:px-6 lg:px-8 space-y-8">
+    <!-- 図鑑・一覧モード -->
+    <div id="study-view" class="space-y-8">
+      <!-- ステップ1: コアイメージ図鑑 -->
+      <section aria-labelledby="core-heading">
+        <div class="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span class="inline-block rounded-md border border-ink bg-brand-400 px-2 py-0.5 text-xs font-extrabold text-ink">
+              STEP 1 · TIMELINE &amp; METER
+            </span>
+            <h2 id="core-heading" class="mt-1.5 text-lg font-extrabold tracking-tight text-ink sm:text-xl">
+              時制・助動詞のコアイメージ図鑑
+            </h2>
+          </div>
+          <p class="text-xs text-ink-muted">
+            カードをクリックすると、その時制・助動詞グループの例文パターンに絞り込めます。
+          </p>
+        </div>
+
+        <div id="core-image-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- JSで描画 -->
+        </div>
+      </section>
+
+      <!-- ステップ2: 用法パターン体系一覧 -->
+      <section aria-labelledby="item-list-heading">
+        <div class="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          <div>
+            <span class="inline-block rounded-md border border-ink bg-ink px-2 py-0.5 text-xs font-extrabold text-brand-300">
+              STEP 2 · EXPRESSIONS
+            </span>
+            <h2 id="item-list-heading" class="mt-1.5 text-lg font-extrabold tracking-tight text-ink sm:text-xl">
+              時制と助動詞のニュアンス使い分けリスト
+            </h2>
+          </div>
+
+          <!-- 検索＆フィルター -->
+          <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+            <div class="relative w-full sm:w-64">
+              <input
+                type="search"
+                id="search-input"
+                placeholder="時制・助動詞・例文で検索..."
+                aria-label="時制・助動詞を検索"
+                class="w-full rounded-xl border-2 border-ink bg-white px-3.5 py-2 text-sm font-medium text-ink placeholder-neutral-400 shadow-hard-sm focus:bg-brand-50/40 focus:outline-none focus:ring-2 focus:ring-brand-400"
+              />
+            </div>
+            <label class="inline-flex cursor-pointer items-center gap-2 rounded-xl border-2 border-ink bg-white px-3 py-2 text-xs font-bold text-ink shadow-hard-sm hover:bg-brand-50">
+              <input type="checkbox" id="hide-mastered-checkbox" class="h-4 w-4 accent-amber-400" />
+              <span>習得済みを隠す</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 選択中のコアイメージバナー -->
+        <div id="active-filter-bar" class="mb-4 hidden flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-ink bg-brand-100 px-4 py-2.5 text-sm">
+          <div class="font-bold text-ink">
+            絞り込み中: <span id="active-core-label" class="rounded border border-ink bg-brand-400 px-2 py-0.5 font-mono"></span>
+            <span id="active-core-summary" class="ml-1 text-xs font-semibold text-ink-muted"></span>
+          </div>
+          <button
+            type="button"
+            id="clear-core-btn"
+            class="rounded-lg border border-ink bg-white px-2.5 py-1 text-xs font-bold text-ink hover:bg-brand-50"
+          >
+            すべて表示に戻す
+          </button>
+        </div>
+
+        <!-- カードグリッド -->
+        <div id="items-grid" class="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <!-- JSで描画 -->
+        </div>
+
+        <!-- 該当なし表示 -->
+        <div id="empty-state" class="hidden rounded-2xl border-2 border-dashed border-ink bg-neutral-50 p-10 text-center">
+          <p class="text-base font-bold text-ink">条件に合う表現が見つかりませんでした</p>
+          <p class="mt-1 text-sm text-ink-muted">検索語を変えるか、「すべて表示に戻す」を押してみてください。</p>
+          <button
+            type="button"
+            id="empty-reset-btn"
+            class="mt-4 rounded-xl border-2 border-ink bg-brand-400 px-4 py-2 text-sm font-bold text-ink shadow-hard-sm hover:bg-brand-500"
+          >
+            フィルターをリセット
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- クイズモード -->
+    <section id="quiz-view" class="hidden" aria-labelledby="quiz-heading">
+      <div class="mx-auto max-w-3xl rounded-2xl border-2 border-ink bg-white p-6 shadow-hard-lg sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-ink pb-4">
+          <div>
+            <span class="inline-block rounded-md border border-ink bg-brand-400 px-2.5 py-0.5 text-xs font-extrabold text-ink">
+              PRACTICE QUIZ
+            </span>
+            <h2 id="quiz-heading" class="mt-1.5 text-xl font-extrabold text-ink">
+              時間軸＆確信度で選ぶ 時制・助動詞クイズ
+            </h2>
+          </div>
+          <div class="text-right text-sm font-bold text-ink">
+            問題 <span id="quiz-index">1</span> / <span id="quiz-total">5</span> · スコア: <span id="quiz-score">0</span>
+          </div>
+        </div>
+
+        <div id="quiz-body" class="mt-6 space-y-5">
+          <!-- JSで描画 -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-12 border-t-2 border-ink bg-white">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-ink-muted sm:flex-row sm:px-6 lg:px-8">
+      <p class="font-bold text-ink">時制・助動詞（Tense &amp; Modals）イメージ図鑑</p>
+      <p>「いまとのつながり（現在完了）」や「確信度メーター（助動詞）」を意識すると、表現の微妙な差が見えてきます。</p>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * =========================================================================
+     * 学習データ定義（時制タイムライン＋助動詞確信度メーター）
+     * =========================================================================
+     */
+    const CORE_ITEMS = [
+      {
+        key: 'PAST',
+        coreMeaning: '過去形：現在と切り離された「過去の1点」',
+        nuance: '「いま」とはプツッと切れた過去の時点の出来事。yesterday や last week など過去の一点を示す語と相性が抜群です。',
+        svg: `
+          <svg viewBox="0 0 120 64" class="h-14 w-28" aria-hidden="true">
+            <line x1="14" y1="36" x2="106" y2="36" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="38" cy="36" r="8" fill="#facc15" stroke="#111111" stroke-width="2.5"/>
+            <line x1="60" y1="22" x2="60" y2="50" stroke="#111111" stroke-width="2" stroke-dasharray="3 3"/>
+            <circle cx="84" cy="36" r="5" fill="#111111"/>
+            <text x="76" y="24" font-size="8" font-weight="bold" fill="#111111">NOW</text>
+          </svg>
+        `,
+      },
+      {
+        key: 'PERFECT',
+        coreMeaning: '現在完了形：過去から「いまに迫ってくる」',
+        nuance: '過去に起きたことが「いま」までつながっているイメージ。「完了した結果がいま残っている」「いままでの経験」を表します。',
+        svg: `
+          <svg viewBox="0 0 120 64" class="h-14 w-28" aria-hidden="true">
+            <line x1="14" y1="38" x2="106" y2="38" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M 32 38 Q 58 14 82 34" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="32" cy="38" r="5" fill="#fef08a" stroke="#111111" stroke-width="2"/>
+            <circle cx="84" cy="38" r="8" fill="#facc15" stroke="#111111" stroke-width="2.5"/>
+          </svg>
+        `,
+      },
+      {
+        key: 'PROGRESSIVE',
+        coreMeaning: '進行形：その瞬間の「真っ最中・ライブ感」',
+        nuance: '動作が始まって終わるまでの「途中（ライブ中継中）」を切り取るイメージ。近いうちに決まっている予定の臨場感にも使います。',
+        svg: `
+          <svg viewBox="0 0 120 64" class="h-14 w-28" aria-hidden="true">
+            <line x1="14" y1="38" x2="106" y2="38" stroke="#111111" stroke-width="2.5"/>
+            <path d="M 34 32 Q 44 20 54 32 T 74 32 T 94 32" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+            <rect x="46" y="12" width="28" height="12" rx="4" fill="#facc15" stroke="#111111" stroke-width="1.8"/>
+          </svg>
+        `,
+      },
+      {
+        key: 'MUST',
+        coreMeaning: 'must：圧力・確信度 95%以上「〜に違いない」',
+        nuance: '逃げ場のない強い圧力（〜しなければならない）と、証拠が揃って「絶対に〜に違いない」と確信する強いニュアンスです。',
+        svg: `
+          <svg viewBox="0 0 120 64" class="h-14 w-28" aria-hidden="true">
+            <rect x="18" y="24" width="84" height="16" rx="6" fill="#ffffff" stroke="#111111" stroke-width="2.5"/>
+            <rect x="20" y="26" width="76" height="12" rx="4" fill="#facc15"/>
+            <text x="45" y="18" font-size="9" font-weight="bold" fill="#111111">95%+</text>
+          </svg>
+        `,
+      },
+      {
+        key: 'SHOULD',
+        coreMeaning: 'should：自然な流れ・確信度 75%「〜すべき／はずだ」',
+        nuance: '「普通に考えればそうなるはずだ」という標準的な軌道イメージ。アドバイス（〜した方がいいよ）にもよく使われます。',
+        svg: `
+          <svg viewBox="0 0 120 64" class="h-14 w-28" aria-hidden="true">
+            <rect x="18" y="24" width="84" height="16" rx="6" fill="#ffffff" stroke="#111111" stroke-width="2.5"/>
+            <rect x="20" y="26" width="58" height="12" rx="4" fill="#facc15"/>
+            <text x="46" y="18" font-size="9" font-weight="bold" fill="#111111">75%</text>
+          </svg>
+        `,
+      },
+      {
+        key: 'MIGHT/COULD',
+        coreMeaning: 'might / could：控えめ・距離感「〜かもしれない」',
+        nuance: '確信度 30〜50% の控えめな推量や、過去形にすることで心理的距離を置いた丁寧な依頼（Could you...?）を表します。',
+        svg: `
+          <svg viewBox="0 0 120 64" class="h-14 w-28" aria-hidden="true">
+            <rect x="18" y="24" width="84" height="16" rx="6" fill="#ffffff" stroke="#111111" stroke-width="2.5"/>
+            <rect x="20" y="26" width="32" height="12" rx="4" fill="#fde047"/>
+            <text x="42" y="18" font-size="9" font-weight="bold" fill="#111111">30-50%</text>
+          </svg>
+        `,
+      },
+    ];
+
+    const USAGE_ITEMS = [
+      {
+        id: 'tense-past-vs-perf1',
+        phrase: 'I lost my key. (過去形)',
+        coreKey: 'PAST',
+        meaning: '（過去に）鍵をなくした（※今見つかったかは言及しない）',
+        imageExplanation: '過去の1時点の出来事だけを伝える表現。「なくしたけど、あとで見つかったよ」と続けることもできます。',
+        exampleEn: 'I lost my key yesterday, but I found it in my bag.',
+        exampleJa: '昨日鍵をなくしたけれど、カバンの中で見つかりました。',
+        level: '時制·比較',
+      },
+      {
+        id: 'tense-past-vs-perf2',
+        phrase: 'I have lost my key. (現在完了形)',
+        coreKey: 'PERFECT',
+        meaning: '鍵をなくしてしまった（※だから今も手元にない）',
+        imageExplanation: '過去に鍵をなくした結果が「いま」に迫ってきているため、「今ドアが開けられない！」という現在の状況まで伝わります。',
+        exampleEn: 'I have lost my key, so I can’t enter my room right now.',
+        exampleJa: '鍵をなくしてしまったので、今部屋に入れません。',
+        level: '時制·比較',
+      },
+      {
+        id: 'tense-perf-exp',
+        phrase: 'Have you ever been to Kyoto?',
+        coreKey: 'PERFECT',
+        meaning: 'これまでに京都へ行ったことがありますか？（経験の蓄積）',
+        imageExplanation: '生まれてから「いま」までの時間軸の中に、京都へ行った経験が1回でも含まれているかを尋ねます。',
+        exampleEn: 'I have visited Kyoto three times since high school.',
+        exampleJa: '高校時代からこれまでに京都を3回訪れたことがあります。',
+        level: '時制·経験',
+      },
+      {
+        id: 'tense-prog-live',
+        phrase: 'We are working on the project.',
+        coreKey: 'PROGRESSIVE',
+        meaning: 'いまそのプロジェクトに取り組んでいる最中です',
+        imageExplanation: 'まさに進行中のライブ感を表します。一時的に取り組んでいる期間中（今週ずっと等）にも使えます。',
+        exampleEn: 'Quiet, please. Everyone is taking a listening test.',
+        exampleJa: '静かにしてください。みんなリスニングテストを受けている最中です。',
+        level: '時制·進行',
+      },
+      {
+        id: 'modal-must-certain',
+        phrase: 'You must be tired.',
+        coreKey: 'MUST',
+        meaning: 'きっとお疲れに違いありません（確信度95%以上）',
+        imageExplanation: '長時間の移動や作業を見たうえでの「絶対に疲れているはずだ」という強い推量を表します。',
+        exampleEn: 'You walked for three hours? You must be exhausted!',
+        exampleJa: '3時間も歩いたの？すごく疲れているに違いないね！',
+        level: '助動詞·推量',
+      },
+      {
+        id: 'modal-should-expect',
+        phrase: 'The package should arrive today.',
+        coreKey: 'SHOULD',
+        meaning: '荷物は今日届くはずです（順当な予測・アドバイス）',
+        imageExplanation: '追跡状況などから「普通に考えれば今日届く軌道にある（75%）」という自然な見込みを表します。',
+        exampleEn: 'You should get some rest before tomorrow’s exam.',
+        exampleJa: '明日の試験の前に少し休んだほうがいいよ。',
+        level: '助動詞·予測/助言',
+      },
+      {
+        id: 'modal-might-maybe',
+        phrase: 'It might rain later.',
+        coreKey: 'MIGHT/COULD',
+        meaning: 'あとで雨が降るかもしれません（控えめな可能性）',
+        imageExplanation: '断言はできないけれど「30〜40%くらい降るかも」と控えめに可能性を提示するときの定番表現です。',
+        exampleEn: 'Take an umbrella just in case; it might rain this evening.',
+        exampleJa: '念のため傘を持っていきなよ。今夜は雨が降るかもしれないから。',
+        level: '助動詞·推量',
+      },
+      {
+        id: 'modal-could-polite',
+        phrase: 'Could you speak a bit slower?',
+        coreKey: 'MIGHT/COULD',
+        meaning: 'もう少しゆっくり話していただけますか？（丁寧な依頼）',
+        imageExplanation: 'can を過去形 could にすることで相手との「心理的な距離感（クッション）」が生まれ、丁寧で優しい響きになります。',
+        exampleEn: 'Could you explain that grammar point one more time?',
+        exampleJa: 'その文法ポイントをもう一度説明していただけますか？',
+        level: '助動詞·丁寧表現',
+      },
+    ];
+
+    const STORAGE_KEY = 'tense_modals_image_book_mastered_v1';
+
+    const state = {
+      selectedCore: 'ALL',
+      searchQuery: '',
+      hideMastered: false,
+      masteredIds: new Set(),
+      quizIndex: 0,
+      quizScore: 0,
+      quizAnswered: false,
+    };
+
+    const dom = {
+      masteredCount: document.getElementById('mastered-count'),
+      totalItemCount: document.getElementById('total-item-count'),
+      modeStudyBtn: document.getElementById('mode-study-btn'),
+      modeQuizBtn: document.getElementById('mode-quiz-btn'),
+      studyView: document.getElementById('study-view'),
+      quizView: document.getElementById('quiz-view'),
+      coreImageGrid: document.getElementById('core-image-grid'),
+      searchInput: document.getElementById('search-input'),
+      hideMasteredCheckbox: document.getElementById('hide-mastered-checkbox'),
+      activeFilterBar: document.getElementById('active-filter-bar'),
+      activeCoreLabel: document.getElementById('active-core-label'),
+      activeCoreSummary: document.getElementById('active-core-summary'),
+      clearCoreBtn: document.getElementById('clear-core-btn'),
+      itemsGrid: document.getElementById('items-grid'),
+      emptyState: document.getElementById('empty-state'),
+      emptyResetBtn: document.getElementById('empty-reset-btn'),
+      quizIndex: document.getElementById('quiz-index'),
+      quizTotal: document.getElementById('quiz-total'),
+      quizScore: document.getElementById('quiz-score'),
+      quizBody: document.getElementById('quiz-body'),
+      toastContainer: document.getElementById('toast-container'),
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message) {
+      const el = document.createElement('div');
+      el.className =
+        'pointer-events-auto rounded-xl border-2 border-ink bg-brand-400 px-4 py-2.5 text-xs font-bold text-ink shadow-hard-sm transition-all duration-200 sm:text-sm';
+      el.textContent = message;
+      dom.toastContainer.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 200);
+      }, 2200);
+    }
+
+    function speakEnglish(text) {
+      try {
+        if (!('speechSynthesis' in window)) {
+          showToast('お使いのブラウザは音声読み上げに未対応です');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.95;
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        showToast('音声再生を開始できませんでした');
+      }
+    }
+
+    function loadMastered() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) {
+          state.masteredIds = new Set(arr);
+        }
+      } catch (err) {
+        state.masteredIds = new Set();
+      }
+    }
+
+    function saveMastered() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.masteredIds]));
+      } catch (err) {
+        // ignore storage errors
+      }
+    }
+
+    function updateProgressHeader() {
+      dom.masteredCount.textContent = String(state.masteredIds.size);
+      dom.totalItemCount.textContent = String(USAGE_ITEMS.length);
+    }
+
+    function renderCoreImageCards() {
+      dom.coreImageGrid.innerHTML = CORE_ITEMS.map((item) => {
+        const isSelected = state.selectedCore === item.key;
+        const cardStyle = isSelected
+          ? 'border-2 border-ink bg-brand-200 shadow-hard-lg -translate-y-0.5'
+          : 'border-2 border-ink bg-white shadow-hard hover:-translate-y-0.5 hover:bg-brand-50/60';
+
+        return `
+          <button
+            type="button"
+            data-core="${escapeHtml(item.key)}"
+            class="core-card flex flex-col justify-between rounded-2xl p-4 text-left transition ${cardStyle}"
+          >
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="inline-block rounded-lg border-2 border-ink bg-brand-400 px-2.5 py-0.5 font-mono text-xs font-extrabold text-ink sm:text-sm">
+                  ${escapeHtml(item.key)}
+                </span>
+                <h3 class="mt-2 text-sm font-extrabold text-ink sm:text-base">
+                  ${escapeHtml(item.coreMeaning)}
+                </h3>
+              </div>
+              <div class="shrink-0 rounded-xl border border-ink bg-white px-2 py-1">
+                ${item.svg}
+              </div>
+            </div>
+            <p class="mt-3 text-xs leading-relaxed text-ink-muted">
+              ${escapeHtml(item.nuance)}
+            </p>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.core-card').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const clicked = btn.dataset.core;
+          state.selectedCore = state.selectedCore === clicked ? 'ALL' : clicked;
+          renderCoreImageCards();
+          renderUsageItems();
+        });
+      });
+    }
+
+    function getFilteredItems() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return USAGE_ITEMS.filter((item) => {
+        if (state.selectedCore !== 'ALL' && item.coreKey !== state.selectedCore) {
+          return false;
+        }
+        if (state.hideMastered && state.masteredIds.has(item.id)) {
+          return false;
+        }
+        if (!q) return true;
+        const hay = [item.phrase, item.coreKey, item.meaning, item.imageExplanation, item.exampleEn, item.exampleJa]
+          .join(' ')
+          .toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
+    function renderUsageItems() {
+      const filtered = getFilteredItems();
+
+      if (state.selectedCore !== 'ALL') {
+        const info = CORE_ITEMS.find((c) => c.key === state.selectedCore);
+        dom.activeFilterBar.classList.remove('hidden');
+        dom.activeFilterBar.classList.add('flex');
+        dom.activeCoreLabel.textContent = state.selectedCore;
+        dom.activeCoreSummary.textContent = info ? `— ${info.coreMeaning}` : '';
+      } else {
+        dom.activeFilterBar.classList.add('hidden');
+        dom.activeFilterBar.classList.remove('flex');
+      }
+
+      if (filtered.length === 0) {
+        dom.itemsGrid.innerHTML = '';
+        dom.emptyState.classList.remove('hidden');
+        return;
+      }
+
+      dom.emptyState.classList.add('hidden');
+      dom.itemsGrid.innerHTML = filtered
+        .map((item) => {
+          const isMastered = state.masteredIds.has(item.id);
+          return `
+            <article class="flex flex-col justify-between rounded-2xl border-2 border-ink bg-white p-5 shadow-hard transition hover:shadow-hard-lg ${
+              isMastered ? 'bg-brand-50/40' : ''
+            }">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <h3 class="font-mono text-base font-extrabold text-ink sm:text-lg">${escapeHtml(item.phrase)}</h3>
+                    <span class="rounded-md border border-ink bg-brand-400 px-2 py-0.5 font-mono text-xs font-extrabold text-ink">
+                      ${escapeHtml(item.coreKey)}
+                    </span>
+                    <span class="rounded-md border border-ink/25 bg-neutral-100 px-2 py-0.5 text-xs font-semibold text-ink-muted">
+                      ${escapeHtml(item.level)}
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    data-speak="${escapeHtml(item.exampleEn)}"
+                    class="speak-btn inline-flex items-center gap-1 rounded-lg border-2 border-ink bg-white px-2.5 py-1 text-xs font-bold text-ink shadow-hard-sm transition hover:bg-brand-200"
+                    title="例文を英語音声で読み上げ"
+                  >
+                    <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    </svg>
+                    <span>発音</span>
+                  </button>
+                </div>
+
+                <p class="mt-2 text-sm font-extrabold text-ink">
+                  ${escapeHtml(item.meaning)}
+                </p>
+
+                <div class="mt-3 rounded-xl border border-ink bg-brand-100/80 p-3 text-xs leading-relaxed text-ink">
+                  <span class="font-extrabold">コアイメージ：</span>${escapeHtml(item.imageExplanation)}
+                </div>
+
+                <div class="mt-3 rounded-xl border border-ink/20 bg-neutral-50 p-3 text-xs">
+                  <p class="font-semibold text-ink">${escapeHtml(item.exampleEn)}</p>
+                  <p class="mt-1 text-ink-muted">${escapeHtml(item.exampleJa)}</p>
+                </div>
+              </div>
+
+              <div class="mt-4 flex items-center justify-between border-t-2 border-ink/10 pt-3">
+                <span class="text-xs font-bold ${isMastered ? 'text-ink' : 'text-ink-muted'}">
+                  ${isMastered ? '✓ 習得済みリストに登録中' : 'まだ復習中'}
+                </span>
+                <button
+                  type="button"
+                  data-master-id="${escapeHtml(item.id)}"
+                  class="master-toggle-btn rounded-xl border-2 border-ink px-3.5 py-1.5 text-xs font-bold shadow-hard-sm transition ${
+                    isMastered
+                      ? 'bg-ink text-brand-300 hover:bg-neutral-800'
+                      : 'bg-brand-400 text-ink hover:bg-brand-500'
+                  }"
+                >
+                  ${isMastered ? '習得を解除' : '習得済みにする'}
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      document.querySelectorAll('.speak-btn').forEach((btn) => {
+        btn.addEventListener('click', () => speakEnglish(btn.dataset.speak));
+      });
+
+      document.querySelectorAll('.master-toggle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.masterId;
+          if (state.masteredIds.has(id)) {
+            state.masteredIds.delete(id);
+            showToast('習得済みから外しました');
+          } else {
+            state.masteredIds.add(id);
+            showToast('習得済みに登録しました！');
+          }
+          saveMastered();
+          updateProgressHeader();
+          renderUsageItems();
+        });
+      });
+    }
+
+    function getQuizQuestions() {
+      return [
+        {
+          prompt: '「今まさに昼食を食べている最中なので電話に出られない」とライブ感を表すとき：',
+          sentence: 'Sorry, Ken ____ lunch right now. Can he call you back?',
+          answer: 'is having',
+          options: ['had', 'has had', 'is having', 'might have'],
+          hint: 'いま進行中の真っ最中を切り取る「現在進行形」を使います。',
+        },
+        {
+          prompt: '「宿題をもう終えてしまった（※だから今から遊べる）」と現在へのつながりを表すとき：',
+          sentence: 'I ____ my homework, so I can play games now!',
+          answer: 'have finished',
+          options: ['finished', 'have finished', 'am finishing', 'could finish'],
+          hint: '過去にした完了結果がいま残っている「現在完了形」が自然です。',
+        },
+        {
+          prompt: '相手が朝からずっと勉強していると聞いて「きっと疲れているに違いない（95%）」と言うとき：',
+          sentence: 'You studied for six hours? You ____ be very tired.',
+          answer: 'must',
+          options: ['might', 'could', 'must', 'should'],
+          hint: '根拠がはっきりしている高い確信（95%以上）には「must」を使います。',
+        },
+        {
+          prompt: '先生や店員さんに「ドアを開けていただけますか？」と心理的距離を置いて丁寧に頼むとき：',
+          sentence: '____ you hold the door for me, please?',
+          answer: 'Could',
+          options: ['Must', 'Should', 'Could', 'Did'],
+          hint: 'can を過去形「Could」にすることで丁寧で柔らかい依頼になります。',
+        },
+        {
+          prompt: '「昨年、家族と一緒に沖縄を訪れた」と現在から切り離された過去の事実を述べるとき：',
+          sentence: 'We ____ Okinawa with our family last summer.',
+          answer: 'visited',
+          options: ['visited', 'have visited', 'are visiting', 'must visit'],
+          hint: 'last summer（昨年の夏）という過去の1点を示す語があるので「過去形」です。',
+        },
+      ];
+    }
+
+    function renderQuiz() {
+      const questions = getQuizQuestions();
+      dom.quizTotal.textContent = String(questions.length);
+      dom.quizScore.textContent = String(state.quizScore);
+
+      if (state.quizIndex >= questions.length) {
+        dom.quizIndex.textContent = String(questions.length);
+        dom.quizBody.innerHTML = `
+          <div class="rounded-2xl border-2 border-ink bg-brand-100 p-6 text-center">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-ink">QUIZ COMPLETE</p>
+            <h3 class="mt-2 text-2xl font-extrabold text-ink">
+              スコア: ${state.quizScore} / ${questions.length} 問正解！
+            </h3>
+            <p class="mt-2 text-sm text-ink-muted">
+              時間軸のつながり（時制）と確信度・距離感（助動詞）をイメージできると、英語のニュアンスがぐっと伝わりやすくなります。
+            </p>
+            <button
+              type="button"
+              id="restart-quiz-btn"
+              class="mt-5 rounded-xl border-2 border-ink bg-brand-400 px-5 py-2.5 text-sm font-bold text-ink shadow-hard-sm hover:bg-brand-500"
+            >
+              もう一度チャレンジする
+            </button>
+          </div>
+        `;
+        document.getElementById('restart-quiz-btn')?.addEventListener('click', () => {
+          state.quizIndex = 0;
+          state.quizScore = 0;
+          state.quizAnswered = false;
+          renderQuiz();
+        });
+        return;
+      }
+
+      const q = questions[state.quizIndex];
+      dom.quizIndex.textContent = String(state.quizIndex + 1);
+      state.quizAnswered = false;
+
+      dom.quizBody.innerHTML = `
+        <p class="text-sm font-bold text-ink">${escapeHtml(q.prompt)}</p>
+        <div class="rounded-xl border-2 border-ink bg-brand-50 p-4 font-mono text-base font-bold text-ink sm:text-lg">
+          ${escapeHtml(q.sentence)}
+        </div>
+        <p class="text-xs font-semibold text-ink-muted">💡 ${escapeHtml(q.hint)}</p>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          ${q.options
+            .map(
+              (opt) => `
+              <button
+                type="button"
+                data-option="${escapeHtml(opt)}"
+                class="quiz-option-btn rounded-xl border-2 border-ink bg-white px-4 py-3 text-left font-mono text-sm font-extrabold text-ink shadow-hard-sm transition hover:bg-brand-200"
+              >
+                ${escapeHtml(opt)}
+              </button>
+            `
+            )
+            .join('')}
+        </div>
+
+        <div id="quiz-feedback" class="hidden rounded-xl border-2 border-ink p-4 text-sm"></div>
+        <div class="flex justify-end">
+          <button
+            type="button"
+            id="next-quiz-btn"
+            class="hidden rounded-xl border-2 border-ink bg-brand-400 px-5 py-2.5 text-sm font-bold text-ink shadow-hard-sm hover:bg-brand-500"
+          >
+            ${state.quizIndex + 1 === questions.length ? '結果を見る' : '次の問題へ'}
+          </button>
+        </div>
+      `;
+
+      const feedbackEl = document.getElementById('quiz-feedback');
+      const nextBtn = document.getElementById('next-quiz-btn');
+
+      document.querySelectorAll('.quiz-option-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (state.quizAnswered) return;
+          state.quizAnswered = true;
+          const chosen = btn.dataset.option;
+          const isCorrect = chosen === q.answer;
+          if (isCorrect) {
+            state.quizScore += 1;
+            dom.quizScore.textContent = String(state.quizScore);
+          }
+
+          document.querySelectorAll('.quiz-option-btn').forEach((optBtn) => {
+            optBtn.disabled = true;
+            if (optBtn.dataset.option === q.answer) {
+              optBtn.className =
+                'quiz-option-btn rounded-xl border-2 border-ink bg-brand-400 px-4 py-3 text-left font-mono text-sm font-extrabold text-ink shadow-hard-sm';
+            } else if (optBtn.dataset.option === chosen) {
+              optBtn.className =
+                'quiz-option-btn rounded-xl border-2 border-ink bg-rose-100 px-4 py-3 text-left font-mono text-sm font-bold text-rose-900 opacity-90';
+            } else {
+              optBtn.classList.add('opacity-60');
+            }
+          });
+
+          feedbackEl.classList.remove('hidden');
+          feedbackEl.className = isCorrect
+            ? 'rounded-xl border-2 border-ink bg-brand-100 p-4 text-sm font-bold text-ink'
+            : 'rounded-xl border-2 border-ink bg-rose-50 p-4 text-sm font-bold text-ink';
+          feedbackEl.innerHTML = `
+            <p>${isCorrect ? '○ 正解です！' : `× 正解は「${escapeHtml(q.answer)}」です。`}</p>
+            <p class="mt-1 text-xs font-medium text-ink-muted">${escapeHtml(q.hint)}</p>
+          `;
+
+          nextBtn.classList.remove('hidden');
+        });
+      });
+
+      nextBtn.addEventListener('click', () => {
+        state.quizIndex += 1;
+        renderQuiz();
+      });
+    }
+
+    function switchMainMode(mode) {
+      const isStudy = mode === 'study';
+      dom.studyView.classList.toggle('hidden', !isStudy);
+      dom.quizView.classList.toggle('hidden', isStudy);
+
+      dom.modeStudyBtn.className = isStudy
+        ? 'rounded-xl border-2 border-ink bg-brand-400 px-4 py-2 text-xs font-bold text-ink shadow-hard-sm transition hover:bg-brand-500 sm:text-sm'
+        : 'rounded-xl border-2 border-ink bg-white px-4 py-2 text-xs font-bold text-ink shadow-hard-sm transition hover:bg-brand-50 sm:text-sm';
+
+      dom.modeQuizBtn.className = !isStudy
+        ? 'rounded-xl border-2 border-ink bg-brand-400 px-4 py-2 text-xs font-bold text-ink shadow-hard-sm transition hover:bg-brand-500 sm:text-sm'
+        : 'rounded-xl border-2 border-ink bg-white px-4 py-2 text-xs font-bold text-ink shadow-hard-sm transition hover:bg-brand-50 sm:text-sm';
+
+      if (!isStudy) {
+        renderQuiz();
+      }
+    }
+
+    function bindEvents() {
+      dom.modeStudyBtn.addEventListener('click', () => switchMainMode('study'));
+      dom.modeQuizBtn.addEventListener('click', () => switchMainMode('quiz'));
+
+      dom.searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderUsageItems();
+      });
+
+      dom.hideMasteredCheckbox.addEventListener('change', (e) => {
+        state.hideMastered = e.target.checked;
+        renderUsageItems();
+      });
+
+      const resetAll = () => {
+        state.selectedCore = 'ALL';
+        state.searchQuery = '';
+        state.hideMastered = false;
+        dom.searchInput.value = '';
+        dom.hideMasteredCheckbox.checked = false;
+        renderCoreImageCards();
+        renderUsageItems();
+      };
+
+      dom.clearCoreBtn.addEventListener('click', resetAll);
+      dom.emptyResetBtn.addEventListener('click', resetAll);
+    }
+
+    function init() {
+      loadMastered();
+      updateProgressHeader();
+      renderCoreImageCards();
+      renderUsageItems();
+      bindEvents();
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
